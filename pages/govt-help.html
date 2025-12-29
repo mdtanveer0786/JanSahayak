@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Help Guide - JanSahayak</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .service-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-body {
+            padding: 1.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-white);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-tab:hover:not(.active) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+        <button id="highContrastToggle" class="accessibility-btn" aria-label="Toggle high contrast mode">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button id="fontSizeIncrease" class="accessibility-btn" aria-label="Increase font size">
+            <i class="fas fa-text-height"></i>
+        </button>
+        <button id="fontSizeDecrease" class="accessibility-btn" aria-label="Decrease font size">
+            <i class="fas fa-text-width"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">🇮🇳</div>
+                <h1 class="brand-name">Jan<span class="highlight">Sahayak</span></h1>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="fake-profile.html" class="nav-link"><i class="fas fa-user-secret"></i> Fake Profile Check</a>
+                <a href="govt-help.html" class="nav-link active"><i class="fas fa-hands-helping"></i> Government
+                    Help</a>
+                <a href="emergency.html" class="nav-link"><i class="fas fa-phone-alt"></i> Emergency</a>
+                <a href="jobs.html" class="nav-link"><i class="fas fa-briefcase"></i> Jobs & Skills</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-toggle">
+                    <button id="langToggle" class="lang-btn">
+                        <span id="currentLang">English</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Government Services Guide -->
+    <section class="section-container">
+        <div class="page-header">
+            <h1 class="page-title" data-i18n="govt_guide_title">Government Services & Public Help Guide</h1>
+            <p class="page-subtitle" data-i18n="govt_guide_subtitle">Step-by-step guidance for essential government
+                services in simple, easy-to-understand language</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-box">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="serviceSearch" class="search-input" placeholder="Search for services..."
+                    data-i18n-placeholder="search_placeholder">
+            </div>
+        </div>
+
+        <div class="filter-tabs" id="serviceFilters">
+            <button class="filter-tab active" data-filter="all">All Services</button>
+            <button class="filter-tab" data-filter="aadhaar">Aadhaar</button>
+            <button class="filter-tab" data-filter="pan">PAN</button>
+            <button class="filter-tab" data-filter="ration">Ration Card</button>
+            <button class="filter-tab" data-filter="pension">Pension</button>
+            <button class="filter-tab" data-filter="scholarship">Scholarships</button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="service-grid" id="servicesContainer">
+            <!-- Services will be loaded dynamically from JSON -->
+        </div>
+
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search fa-3x" style="margin-bottom: 1rem;"></i>
+            <h3 data-i18n="no_results_title">No services found</h3>
+            <p data-i18n="no_results_desc">Try searching with different keywords or browse all services</p>
+        </div>
+    </section>
+
+    <!-- Important Links Section -->
+    <section class="section-container"
+        style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius-lg);">
+        <h2 class="section-title" data-i18n="important_links_title">Important Government Portals</h2>
+        <p class="section-subtitle" data-i18n="important_links_subtitle">Official websites for government services and
+            information</p>
+
+        <div class="portal-grid">
+            <div class="portal-card">
+                <div class="portal-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h3 data-i18n="portal_aadhaar_title">Aadhaar Services</h3>
+                <p data-i18n="portal_aadhaar_desc">Official UIDAI portal for Aadhaar enrollment, update, and status
+                    check</p>
+                <a href="https://uidai.gov.in" target="_blank" class="btn btn-outline" data-i18n="visit_portal">Visit
+                    Portal</a>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h3 data-i18n="portal_pan_title">PAN Services</h3>
+                <p data-i18n="portal_pan_desc">NSDL and UTIITSL portals for PAN card application and correction</p>
+                <a href="https://www.onlineservices.nsdl.com" target="_blank" class="btn btn-outline"
+                    data-i18n="visit_portal">Visit Portal</a>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">
+                    <i class="fas fa-passport"></i>
+                </div>
+                <h3 data-i18n="portal_passport_title">Passport Services</h3>
+                <p data-i18n="portal_passport_desc">Official passport seva portal for application and appointment
+                    booking</p>
+                <a href="https://portal2.passportindia.gov.in" target="_blank" class="btn btn-outline"
+                    data-i18n="visit_portal">Visit Portal</a>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h3 data-i18n="portal_digital_title">Digital India</h3>
+                <p data-i18n="portal_digital_desc">One-stop platform for all government services and schemes</p>
+                <a href="https://www.digitalindia.gov.in" target="_blank" class="btn btn-outline"
+                    data-i18n="visit_portal">Visit Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section-container">
+        <h2 class="section-title" data-i18n="govt_tips_title">Important Tips for Government Services</h2>
+
+        <div class="tips-container">
+            <div class="tip-item">
+                <div class="tip-number">1</div>
+                <div class="tip-content">
+                    <h3 data-i18n="tip1_title">Always Use Official Websites</h3>
+                    <p data-i18n="tip1_desc">Use only government websites (ending with .gov.in or .nic.in) to avoid
+                        frauds. Never share your Aadhaar/PAN details on unofficial sites.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">2</div>
+                <div class="tip-content">
+                    <h3 data-i18n="tip2_title">Documents Required</h3>
+                    <p data-i18n="tip2_desc">Keep scanned copies of ID proof, address proof, passport photo, and birth
+                        certificate ready before applying for any service.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">3</div>
+                <div class="tip-content">
+                    <h3 data-i18n="tip3_title">Free vs Paid Services</h3>
+                    <p data-i18n="tip3_desc">Most basic government services are free. Be cautious of agents charging
+                        high fees for simple procedures you can do online for free.</p>
+                </div>
+            </div>
+
+            <div class="tip-item">
+                <div class="tip-number">4</div>
+                <div class="tip-content">
+                    <h3 data-i18n="tip4_title">Track Your Application</h3>
+                    <p data-i18n="tip4_desc">Always note down your application/reference number and regularly check
+                        status on the official portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">🇮🇳</div>
+                <h2 class="brand-name">Jan<span class="highlight">Sahayak</span></h2>
+                <p class="footer-tagline" data-i18n="footer_tagline">Empowering Indians with Digital Solutions</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3 data-i18n="footer_quick_links">Quick Links</h3>
+                    <a href="../index.html" data-i18n="footer_home">Home</a>
+                    <a href="fake-profile.html" data-i18n="footer_fake_check">Fake Profile Check</a>
+                    <a href="govt-help.html" data-i18n="footer_govt_help">Government Help</a>
+                    <a href="emergency.html" data-i18n="footer_emergency">Emergency</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_resources">Resources</h3>
+                    <a href="jobs.html" data-i18n="footer_jobs">Jobs & Skills</a>
+                    <a href="#" data-i18n="footer_safety_tips">Safety Tips</a>
+                    <a href="#" data-i18n="footer_faq">FAQ</a>
+                    <a href="#" data-i18n="footer_contact">Contact</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_legal">Legal</h3>
+                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                    <a href="#" data-i18n="footer_disclaimer">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p data-i18n="footer_copyright">© 2023 JanSahayak. All rights reserved. This is a frontend-only
+                    demonstration project.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lang.js"></script>
+    <script src="../js/govt.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        // Accessibility features
+        document.getElementById('highContrastToggle').addEventListener('click', function () {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        document.getElementById('fontSizeIncrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize + 1) + 'px';
+        });
+
+        document.getElementById('fontSizeDecrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize - 1) + 'px';
+        });
+
+        // Add additional styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .portal-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .portal-card {
+                background: white;
+                padding: 2rem;
+                border-radius: var(--radius-lg);
+                text-align: center;
+                box-shadow: var(--shadow-md);
+                transition: var(--transition);
+            }
+            
+            .portal-card:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .portal-icon {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 2rem;
+                margin: 0 auto 1.5rem;
+            }
+            
+            .portal-card h3 {
+                margin-bottom: 1rem;
+                color: var(--text-primary);
+            }
+            
+            .portal-card p {
+                color: var(--text-secondary);
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+            }
+            
+            .btn-outline {
+                background: transparent;
+                border: 2px solid var(--primary-color);
+                color: var(--primary-color);
+            }
+            
+            .btn-outline:hover {
+                background: var(--primary-color);
+                color: white;
+            }
+            
+            .tips-container {
+                max-width: 800px;
+                margin: 2rem auto 0;
+            }
+            
+            .tip-item {
+                display: flex;
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+                align-items: flex-start;
+            }
+            
+            .tip-number {
+                background: var(--primary-color);
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1.25rem;
+                flex-shrink: 0;
+            }
+            
+            .tip-content h3 {
+                margin-bottom: 0.5rem;
+                color: var(--text-primary);
+            }
+            
+            .tip-content p {
+                color: var(--text-secondary);
+                line-height: 1.6;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

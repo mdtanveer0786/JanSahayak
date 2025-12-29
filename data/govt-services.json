@@ -1,0 +1,176 @@
+[
+    {
+        "id": 1,
+        "name": "Aadhaar Card Enrollment",
+        "category": "aadhaar",
+        "description": "Get your Aadhaar card for identity verification",
+        "steps": [
+            "Visit nearest Aadhaar Enrollment Center",
+            "Fill enrollment form with personal details",
+            "Submit required documents (ID proof, address proof, birth certificate)",
+            "Provide biometric data (fingerprints, iris scan, photo)",
+            "Collect acknowledgment slip with enrollment ID",
+            "Check status online after 90 days"
+        ],
+        "documents": [
+            "ID Proof",
+            "Address Proof",
+            "Birth Certificate"
+        ],
+        "website": "https://uidai.gov.in",
+        "free": true
+    },
+    {
+        "id": 2,
+        "name": "Aadhaar Card Update/Correction",
+        "category": "aadhaar",
+        "description": "Update your personal details in Aadhaar",
+        "steps": [
+            "Visit uidai.gov.in and download update form",
+            "Fill the form with corrections",
+            "Submit at enrollment center with supporting documents",
+            "Pay ₹50 for demographic update (if applicable)",
+            "Track update status online using URN",
+            "Download updated e-Aadhaar"
+        ],
+        "documents": [
+            "Current Aadhaar",
+            "Proof of Change",
+            "ID Proof"
+        ],
+        "website": "https://uidai.gov.in",
+        "free": false
+    },
+    {
+        "id": 3,
+        "name": "PAN Card Application",
+        "category": "pan",
+        "description": "Apply for Permanent Account Number (PAN)",
+        "steps": [
+            "Visit onlineservices.nsdl.com or utiitsl.com",
+            "Fill Form 49A (Indian citizens) or 49AA (foreign citizens)",
+            "Submit scanned documents (photo, signature, ID proof)",
+            "Pay application fee online (₹107 for Indian address)",
+            "Submit physical documents if applying offline",
+            "Receive PAN card by post in 15-20 days"
+        ],
+        "documents": [
+            "Photo",
+            "Signature",
+            "ID Proof",
+            "Address Proof"
+        ],
+        "website": "https://www.onlineservices.nsdl.com",
+        "free": false
+    },
+    {
+        "id": 4,
+        "name": "PAN Card Correction",
+        "category": "pan",
+        "description": "Correct errors in your PAN card",
+        "steps": [
+            "Download correction form from NSDL/UTIITSL website",
+            "Fill form with correct details",
+            "Submit with proof of correction",
+            "Pay ₹110 for changes (except photograph)",
+            "Submit to NSDL/UTIITSL office",
+            "Track application status online"
+        ],
+        "documents": [
+            "Current PAN",
+            "Proof of Correction",
+            "ID Proof"
+        ],
+        "website": "https://www.onlineservices.nsdl.com",
+        "free": false
+    },
+    {
+        "id": 5,
+        "name": "Ration Card Application",
+        "category": "ration",
+        "description": "Apply for ration card for subsidized food grains",
+        "steps": [
+            "Visit local Food & Civil Supplies office",
+            "Collect and fill application form",
+            "Submit required family documents",
+            "Provide family income certificate",
+            "Wait for verification by officials",
+            "Collect ration card after approval"
+        ],
+        "documents": [
+            "Family Photos",
+            "Address Proof",
+            "Income Certificate",
+            "ID Proof"
+        ],
+        "website": "https://nfsa.gov.in",
+        "free": true
+    },
+    {
+        "id": 6,
+        "name": "Old Age Pension",
+        "category": "pension",
+        "description": "Apply for pension for senior citizens",
+        "steps": [
+            "Visit local Social Welfare Department",
+            "Fill pension application form",
+            "Submit age proof (must be 60+ years)",
+            "Provide income certificate (below poverty line)",
+            "Submit bank account details",
+            "Wait for verification and approval"
+        ],
+        "documents": [
+            "Age Proof",
+            "Income Certificate",
+            "Bank Passbook",
+            "ID Proof",
+            "Photos"
+        ],
+        "website": "https://nsap.nic.in",
+        "free": true
+    },
+    {
+        "id": 7,
+        "name": "National Scholarship",
+        "category": "scholarship",
+        "description": "Apply for government scholarships for students",
+        "steps": [
+            "Visit scholarships.gov.in portal",
+            "Register as student with educational details",
+            "Fill scholarship application form",
+            "Upload required documents",
+            "Submit through institute verification",
+            "Track application status online"
+        ],
+        "documents": [
+            "Marksheet",
+            "Income Certificate",
+            "Caste Certificate",
+            "Bank Details",
+            "ID Proof"
+        ],
+        "website": "https://scholarships.gov.in",
+        "free": true
+    },
+    {
+        "id": 8,
+        "name": "Voter ID Card Registration",
+        "category": "others",
+        "description": "Register for Voter ID card to exercise your voting rights",
+        "steps": [
+            "Visit voterportal.eci.gov.in",
+            "Fill Form 6 online for new registration",
+            "Upload photo, age proof and address proof",
+            "Submit application and note reference number",
+            "Wait for verification by Booth Level Officer",
+            "Receive Voter ID card by post"
+        ],
+        "documents": [
+            "Photo",
+            "Age Proof",
+            "Address Proof"
+        ],
+        "website": "https://voterportal.eci.gov.in",
+        "free": true
+    }
+]

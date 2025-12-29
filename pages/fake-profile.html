@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Profile Check - JanSahayak</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+        <button id="highContrastToggle" class="accessibility-btn" aria-label="Toggle high contrast mode">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button id="fontSizeIncrease" class="accessibility-btn" aria-label="Increase font size">
+            <i class="fas fa-text-height"></i>
+        </button>
+        <button id="fontSizeDecrease" class="accessibility-btn" aria-label="Decrease font size">
+            <i class="fas fa-text-width"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">🇮🇳</div>
+                <h1 class="brand-name">Jan<span class="highlight">Sahayak</span></h1>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="fake-profile.html" class="nav-link active"><i class="fas fa-user-secret"></i> Fake Profile
+                    Check</a>
+                <a href="govt-help.html" class="nav-link"><i class="fas fa-hands-helping"></i> Government Help</a>
+                <a href="emergency.html" class="nav-link"><i class="fas fa-phone-alt"></i> Emergency</a>
+                <a href="jobs.html" class="nav-link"><i class="fas fa-briefcase"></i> Jobs & Skills</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-toggle">
+                    <button id="langToggle" class="lang-btn">
+                        <span id="currentLang">English</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fake Profile Analyzer Section -->
+    <section class="section-container">
+        <div class="page-header">
+            <h1 class="page-title" data-i18n="fake_profile_title">Fake Profile & Scam Risk Analyzer</h1>
+            <p class="page-subtitle" data-i18n="fake_profile_subtitle">Check suspicious social media profiles for
+                potential risks. All analysis happens in your browser - no data is sent to any server.</p>
+        </div>
+
+        <div class="analyzer-container">
+            <div class="analyzer-form-section">
+                <div class="form-card">
+                    <h2 data-i18n="form_title">Enter Profile Details</h2>
+                    <p class="form-instruction" data-i18n="form_instruction">Fill in the details of the profile you want
+                        to check. All fields are optional but provide better accuracy.</p>
+
+                    <form id="profileAnalyzerForm">
+                        <div class="form-group">
+                            <label for="accountAge" data-i18n="label_account_age">Account Age (months):</label>
+                            <div class="input-with-icon">
+                                <input type="number" id="accountAge" min="0" max="240" placeholder="e.g., 24">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="form-hint" data-i18n="hint_account_age">Newer accounts (0-3 months) are more
+                                suspicious</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="friendCount" data-i18n="label_friend_count">Number of Friends/Followers:</label>
+                            <div class="input-with-icon">
+                                <input type="number" id="friendCount" min="0" placeholder="e.g., 150">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="form-hint" data-i18n="hint_friend_count">Very low (0-10) or very high (5000+)
+                                can be suspicious</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_profile_photo">Profile Photo:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="profilePhoto" value="yes">
+                                    <span data-i18n="option_yes">Yes</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="profilePhoto" value="no" checked>
+                                    <span data-i18n="option_no">No</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="profilePhoto" value="default">
+                                    <span data-i18n="option_default">Default/Generic</span>
+                                </label>
+                            </div>
+                            <div class="form-hint" data-i18n="hint_profile_photo">No photo or default photo increases
+                                suspicion</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bioText" data-i18n="label_bio">Profile Bio/Description:</label>
+                            <textarea id="bioText" rows="3" placeholder="Paste the profile bio here..."
+                                data-i18n-placeholder="placeholder_bio"></textarea>
+                            <div class="form-hint" data-i18n="hint_bio">Look for generic text, excessive emojis, or
+                                suspicious links</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messageText" data-i18n="label_message">Message Received (if any):</label>
+                            <textarea id="messageText" rows="3" placeholder="Paste any suspicious message here..."
+                                data-i18n-placeholder="placeholder_message"></textarea>
+                            <div class="form-hint" data-i18n="hint_message">Messages asking for money, personal info, or
+                                containing links are red flags</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_behavior">Suspicious Behavior Checklist:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="behavior" value="quickFriendship">
+                                    <span data-i18n="check_quick_friendship">Asks for friendship/connection
+                                        immediately</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="behavior" value="moneyRequests">
+                                    <span data-i18n="check_money_requests">Requests money or financial help</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="behavior" value="personalInfo">
+                                    <span data-i18n="check_personal_info">Asks for personal information</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="behavior" value="suspiciousLinks">
+                                    <span data-i18n="check_suspicious_links">Sends suspicious links</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="behavior" value="inconsistentInfo">
+                                    <span data-i18n="check_inconsistent_info">Profile information seems
+                                        inconsistent</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" data-i18n="button_analyze">
+                            <i class="fas fa-search"></i> Analyze Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="analyzer-result-section">
+                <div class="result-card" id="resultCard">
+                    <div class="result-header">
+                        <h2 data-i18n="result_title">Analysis Results</h2>
+                        <div class="result-status" id="resultStatus">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-i18n="result_waiting">Fill the form and click "Analyze Profile"</span>
+                        </div>
+                    </div>
+
+                    <div class="result-content">
+                        <div class="risk-meter">
+                            <div class="meter-container">
+                                <div class="meter-fill" id="riskMeterFill"></div>
+                            </div>
+                            <div class="risk-labels">
+                                <span data-i18n="risk_low">Low</span>
+                                <span data-i18n="risk_medium">Medium</span>
+                                <span data-i18n="risk_high">High</span>
+                            </div>
+                        </div>
+
+                        <div class="risk-score" id="riskScore">
+                            <div class="score-circle">
+                                <span class="score-percent" id="scorePercent">0%</span>
+                            </div>
+                            <div class="score-label">
+                                <h3 id="riskLevel" data-i18n="risk_level_low">Low Risk</h3>
+                                <p id="riskDescription" data-i18n="risk_desc_low">This profile appears to be safe based
+                                    on the provided information</p>
+                            </div>
+                        </div>
+
+                        <div class="risk-factors" id="riskFactors">
+                            <h4 data-i18n="risk_factors_title">Risk Factors Found:</h4>
+                            <ul id="factorsList">
+                                <li data-i18n="no_factors">No risk factors detected yet</li>
+                            </ul>
+                        </div>
+
+                        <div class="safety-tips">
+                            <h4 data-i18n="safety_tips_title">Safety Recommendations:</h4>
+                            <div class="tips-grid" id="safetyTips">
+                                <div class="tip-card">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <p data-i18n="tip1">Never share personal information with strangers</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <p data-i18n="tip2">Never send money to people you met online</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-link"></i>
+                                    <p data-i18n="tip3">Don't click on suspicious links</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-user-check"></i>
+                                    <p data-i18n="tip4">Verify the person through video call</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p data-i18n="fake_disclaimer">This tool provides risk assessment based on common patterns. It
+                        cannot guarantee 100% accuracy. Always use your best judgment and report suspicious profiles to
+                        the platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Scam Patterns -->
+    <section class="section-container"
+        style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius-lg);">
+        <h2 class="section-title" data-i18n="scam_patterns_title">Common Online Scam Patterns in India</h2>
+
+        <div class="scam-patterns-grid">
+            <div class="pattern-card">
+                <div class="pattern-icon danger">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 data-i18n="pattern1_title">Romance Scams</h3>
+                <p data-i18n="pattern1_desc">Scammers create fake profiles to form romantic relationships, then ask for
+                    money for emergencies, travel, or medical expenses.</p>
+            </div>
+
+            <div class="pattern-card">
+                <div class="pattern-icon warning">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 data-i18n="pattern2_title">Job Scams</h3>
+                <p data-i18n="pattern2_desc">Fake job offers that ask for registration fees, security deposits, or
+                    personal documents before employment.</p>
+            </div>
+
+            <div class="pattern-card">
+                <div class="pattern-icon primary">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 data-i18n="pattern3_title">Lottery/Prize Scams</h3>
+                <p data-i18n="pattern3_desc">Messages claiming you won a lottery or prize but need to pay taxes or fees
+                    to claim it.</p>
+            </div>
+
+            <div class="pattern-card">
+                <div class="pattern-icon secondary">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h3 data-i18n="pattern4_title">Loan Scams</h3>
+                <p data-i18n="pattern4_desc">Offers of quick loans with minimal documentation but require advance fees
+                    that are never returned.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">🇮🇳</div>
+                <h2 class="brand-name">Jan<span class="highlight">Sahayak</span></h2>
+                <p class="footer-tagline" data-i18n="footer_tagline">Empowering Indians with Digital Solutions</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3 data-i18n="footer_quick_links">Quick Links</h3>
+                    <a href="../index.html" data-i18n="footer_home">Home</a>
+                    <a href="fake-profile.html" data-i18n="footer_fake_check">Fake Profile Check</a>
+                    <a href="govt-help.html" data-i18n="footer_govt_help">Government Help</a>
+                    <a href="emergency.html" data-i18n="footer_emergency">Emergency</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_resources">Resources</h3>
+                    <a href="jobs.html" data-i18n="footer_jobs">Jobs & Skills</a>
+                    <a href="#" data-i18n="footer_safety_tips">Safety Tips</a>
+                    <a href="#" data-i18n="footer_faq">FAQ</a>
+                    <a href="#" data-i18n="footer_contact">Contact</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_legal">Legal</h3>
+                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                    <a href="#" data-i18n="footer_disclaimer">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p data-i18n="footer_copyright">© 2023 JanSahayak. All rights reserved. This is a frontend-only
+                    demonstration project.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lang.js"></script>
+    <script src="../js/fake-check.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        // Accessibility features
+        document.getElementById('highContrastToggle').addEventListener('click', function () {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        document.getElementById('fontSizeIncrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize + 1) + 'px';
+        });
+
+        document.getElementById('fontSizeDecrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize - 1) + 'px';
+        });
+    </script>
+</body>
+
+</html>

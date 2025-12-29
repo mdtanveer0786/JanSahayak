@@ -1,0 +1,85 @@
+{
+    "checklist": [
+        {
+            "id": 1,
+            "question": "The job asks for registration/processing fees",
+            "description": "Legitimate companies never ask for money before employment",
+            "risk": "suspicious",
+            "weight": 3
+        },
+        {
+            "id": 2,
+            "question": "Interview conducted only on Telegram/WhatsApp",
+            "description": "Professional companies use proper communication channels",
+            "risk": "suspicious",
+            "weight": 2
+        },
+        {
+            "id": 3,
+            "question": "No official company website or social media presence",
+            "description": "Verify company details through official channels",
+            "risk": "warning",
+            "weight": 2
+        },
+        {
+            "id": 4,
+            "question": "Salary offered is unusually high for the role",
+            "description": "If it seems too good to be true, it probably is",
+            "risk": "warning",
+            "weight": 2
+        },
+        {
+            "id": 5,
+            "question": "Asks for personal documents before offer letter",
+            "description": "Only share documents after verifying company legitimacy",
+            "risk": "suspicious",
+            "weight": 3
+        }
+    ],
+    "skills": [
+        {
+            "category": "tech",
+            "title": "Web Development",
+            "resources": [
+                {
+                    "name": "freeCodeCamp",
+                    "url": "https://freecodecamp.org",
+                    "free": true
+                },
+                {
+                    "name": "W3Schools",
+                    "url": "https://w3schools.com",
+                    "free": true
+                }
+            ]
+        },
+        {
+            "category": "digital",
+            "title": "Digital Marketing",
+            "resources": [
+                {
+                    "name": "Google Digital Garage",
+                    "url": "https://learndigital.withgoogle.com",
+                    "free": true
+                },
+                {
+                    "name": "HubSpot Academy",
+                    "url": "https://academy.hubspot.com",
+                    "free": true
+                }
+            ]
+        }
+    ],
+    "governmentPortals": [
+        {
+            "name": "National Career Service",
+            "url": "https://ncs.gov.in",
+            "description": "Government portal for job seekers and employers"
+        },
+        {
+            "name": "Skill India",
+            "url": "https://skillindia.gov.in",
+            "description": "Skill development initiatives by Government of India"
+        }
+    ]
+}

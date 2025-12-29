@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JanSahayak - One Platform for Everyday Indian Problems</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+
+<body>
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+        <button id="highContrastToggle" class="accessibility-btn" aria-label="Toggle high contrast mode">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button id="fontSizeIncrease" class="accessibility-btn" aria-label="Increase font size">
+            <i class="fas fa-text-height"></i>
+        </button>
+        <button id="fontSizeDecrease" class="accessibility-btn" aria-label="Decrease font size">
+            <i class="fas fa-text-width"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">🇮🇳</div>
+                <h1 class="brand-name">Jan<span class="highlight">Sahayak</span></h1>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="pages/fake-profile.html" class="nav-link"><i class="fas fa-user-secret"></i> Fake Profile
+                    Check</a>
+                <a href="pages/govt-help.html" class="nav-link"><i class="fas fa-hands-helping"></i> Government Help</a>
+                <a href="pages/emergency.html" class="nav-link"><i class="fas fa-phone-alt"></i> Emergency</a>
+                <a href="pages/jobs.html" class="nav-link"><i class="fas fa-briefcase"></i> Jobs & Skills</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-toggle">
+                    <button id="langToggle" class="lang-btn">
+                        <span id="currentLang">English</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="hero_title">Your Digital Companion for Everyday Indian Problems</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">One platform to tackle fake profiles, access
+                    government services, emergency help, jobs guidance, and skill development - completely free and
+                    secure.</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>5+</h3>
+                        <p data-i18n="stat_modules">Modules</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100%</h3>
+                        <p data-i18n="stat_free">Free</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>0</h3>
+                        <p data-i18n="stat_data">Data Tracking</p>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="pages/fake-profile.html" class="btn btn-primary" data-i18n="cta_check_profile">Check Fake
+                        Profile</a>
+                    <a href="pages/emergency.html" class="btn btn-secondary" data-i18n="cta_emergency">Emergency
+                        Help</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section">
+        <div class="section-container">
+            <h2 class="section-title" data-i18n="features_title">How JanSahayak Helps You</h2>
+            <p class="section-subtitle" data-i18n="features_subtitle">Comprehensive solutions for common Indian problems
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 data-i18n="feature1_title">Fake Profile Detection</h3>
+                    <p data-i18n="feature1_desc">Identify suspicious social media profiles with our advanced risk
+                        analyzer</p>
+                    <a href="pages/fake-profile.html" class="feature-link" data-i18n="feature_link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 data-i18n="feature2_title">Government Services Guide</h3>
+                    <p data-i18n="feature2_desc">Step-by-step guidance for Aadhaar, PAN, Ration Card, and other services
+                    </p>
+                    <a href="pages/govt-help.html" class="feature-link" data-i18n="feature_link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 data-i18n="feature3_title">Emergency Assistance</h3>
+                    <p data-i18n="feature3_desc">One-click access to police, ambulance, fire brigade, and helpline
+                        numbers</p>
+                    <a href="pages/emergency.html" class="feature-link" data-i18n="feature_link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 data-i18n="feature4_title">Jobs & Skills</h3>
+                    <p data-i18n="feature4_desc">Spot fake job offers and access free learning resources for career
+                        growth</p>
+                    <a href="pages/jobs.html" class="feature-link" data-i18n="feature_link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <div class="section-container">
+            <h2 class="section-title" data-i18n="testimonial_title">Trusted by Users Across India</h2>
+
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-i18n="testimonial1">"JanSahayak helped me identify a fake job offer that asked for
+                            registration fees. Saved me from losing ₹5000!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p data-i18n="author1_location">Mumbai, Maharashtra</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-i18n="testimonial2">"As a senior citizen, I found the government services guide
+                            extremely helpful for updating my pension details."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Shanti Devi</h4>
+                            <p data-i18n="author2_location">Patna, Bihar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p data-i18n="testimonial3">"The emergency numbers saved me precious minutes when I needed to
+                            contact the fire brigade during an accident."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p data-i18n="author3_location">Delhi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Disclaimer -->
+    <section class="disclaimer-section">
+        <div class="section-container">
+            <div class="disclaimer-card">
+                <div class="disclaimer-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="disclaimer-content">
+                    <h3 data-i18n="disclaimer_title">Safety & Privacy First</h3>
+                    <p data-i18n="disclaimer_text">This platform does not access private data or track users. All
+                        analysis is based on user input and publicly available information only. We do not store any
+                        personal information.</p>
+                    <div class="disclaimer-features">
+                        <span class="feature-tag" data-i18n="feature_no_tracking">No Tracking</span>
+                        <span class="feature-tag" data-i18n="feature_secure">100% Secure</span>
+                        <span class="feature-tag" data-i18n="feature_free">Completely Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">🇮🇳</div>
+                <h2 class="brand-name">Jan<span class="highlight">Sahayak</span></h2>
+                <p class="footer-tagline" data-i18n="footer_tagline">Empowering Indians with Digital Solutions</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3 data-i18n="footer_quick_links">Quick Links</h3>
+                    <a href="index.html" data-i18n="footer_home">Home</a>
+                    <a href="pages/fake-profile.html" data-i18n="footer_fake_check">Fake Profile Check</a>
+                    <a href="pages/govt-help.html" data-i18n="footer_govt_help">Government Help</a>
+                    <a href="pages/emergency.html" data-i18n="footer_emergency">Emergency</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_resources">Resources</h3>
+                    <a href="pages/jobs.html" data-i18n="footer_jobs">Jobs & Skills</a>
+                    <a href="#" data-i18n="footer_safety_tips">Safety Tips</a>
+                    <a href="#" data-i18n="footer_faq">FAQ</a>
+                    <a href="#" data-i18n="footer_contact">Contact</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 data-i18n="footer_legal">Legal</h3>
+                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                    <a href="#" data-i18n="footer_disclaimer">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p data-i18n="footer_copyright">© 2023 JanSahayak. All rights reserved. This is a frontend-only
+                    demonstration project.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        // Accessibility features
+        document.getElementById('highContrastToggle').addEventListener('click', function () {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        document.getElementById('fontSizeIncrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize + 1) + 'px';
+        });
+
+        document.getElementById('fontSizeDecrease').addEventListener('click', function () {
+            const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize - 1) + 'px';
+        });
+
+        // Page loading simulation
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
